@@ -1,0 +1,70 @@
+<svg viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg" role="img">
+<title>How exosomes communicate between cells</title>
+<desc>Diagram showing a secreting cell releasing exosomes carrying proteins and RNAs, which travel to a target cell and interact via fusion, endocytosis, phagocytosis, or surface interaction.</desc>
+
+<rect x="0" y="0" width="1920" height="1080" fill="#f6f9f9"/>
+
+<!-- Eyebrow + Title -->
+<text x="120" y="110" font-family="Arial, sans-serif" font-size="28" font-weight="700" letter-spacing="4" fill="#15a37f">THE SCIENCE</text>
+<text x="120" y="175" font-family="Arial, sans-serif" font-size="58" font-weight="800" fill="#0e2a3b">How Exosomes Communicate Between Cells</text>
+<line x1="120" y1="205" x2="1800" y2="205" stroke="#e3ebec" stroke-width="2"/>
+
+<!-- SECRETING CELL -->
+<circle cx="380" cy="560" r="260" fill="#e7f6f0" stroke="#0e2a3b" stroke-width="4"/>
+<text x="380" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0e2a3b">Secreting Cell</text>
+
+<!-- MVE inside secreting cell -->
+<circle cx="380" cy="560" r="95" fill="#ffffff" stroke="#0f766e" stroke-width="3"/>
+<text x="380" y="470" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0f766e">MVE</text>
+<!-- small ILV dots inside MVE -->
+<circle cx="350" cy="545" r="12" fill="#15a37f"/>
+<circle cx="405" cy="530" r="10" fill="#15a37f"/>
+<circle cx="410" cy="585" r="11" fill="#15a37f"/>
+<circle cx="355" cy="595" r="9" fill="#15a37f"/>
+<circle cx="385" cy="560" r="8" fill="#15a37f"/>
+
+<!-- Exosomes budding off and travelling right -->
+<circle cx="560" cy="480" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+<circle cx="630" cy="560" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+<circle cx="600" cy="650" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+<circle cx="750" cy="520" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+<circle cx="790" cy="620" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+<circle cx="920" cy="560" r="16" fill="#15a37f" stroke="#0e2a3b" stroke-width="2"/>
+
+<!-- main flow arrow -->
+<line x1="650" y1="560" x2="1010" y2="560" stroke="#5b7280" stroke-width="3" stroke-dasharray="2 10" stroke-linecap="round"/>
+<polygon points="1010,560 985,545 985,575" fill="#5b7280"/>
+
+<text x="800" y="760" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" font-weight="700" fill="#15323f">Exosomes carry proteins &amp; RNAs</text>
+<text x="800" y="795" text-anchor="middle" font-family="Arial, sans-serif" font-size="22" fill="#5b7280">— signals passed from cell to cell —</text>
+
+<!-- TARGET CELL -->
+<circle cx="1400" cy="560" r="230" fill="#eaf0fb" stroke="#0e2a3b" stroke-width="4"/>
+<text x="1400" y="265" text-anchor="middle" font-family="Arial, sans-serif" font-size="34" font-weight="800" fill="#0e2a3b">Target Cell</text>
+
+<!-- 1 Fusion (upper-left, clear of the "Target Cell" title) -->
+<circle cx="1250" cy="410" r="13" fill="#3658a8"/>
+<line x1="1250" y1="410" x2="1195" y2="365" stroke="#3658a8" stroke-width="3"/>
+<text x="1185" y="358" text-anchor="end" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#3658a8">1. Fusion</text>
+
+<!-- 2 Endocytosis (upper right) -->
+<circle cx="1550" cy="450" r="13" fill="#3658a8"/>
+<line x1="1550" y1="450" x2="1615" y2="405" stroke="#3658a8" stroke-width="3"/>
+<text x="1625" y="400" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#3658a8">2. Endocytosis</text>
+
+<!-- 3 Phagocytosis (lower right) -->
+<circle cx="1550" cy="670" r="13" fill="#3658a8"/>
+<line x1="1550" y1="670" x2="1615" y2="715" stroke="#3658a8" stroke-width="3"/>
+<text x="1625" y="722" text-anchor="start" font-family="Arial, sans-serif" font-size="23" font-weight="700" fill="#3658a8">3. Phagocytosis</text>
+
+<!-- 4 Surface interaction (bottom) -->
+<circle cx="1400" cy="760" r="13" fill="#3658a8"/>
+<line x1="1400" y1="760" x2="1400" y2="815" stroke="#3658a8" stroke-width="3"/>
+<text x="1400" y="850" text-anchor="middle" font-family="Arial, sans-serif" font-size="25" font-weight="700" fill="#3658a8">4. Surface Interaction</text>
+
+<!-- Footer -->
+<line x1="120" y1="960" x2="1800" y2="960" stroke="#e3ebec" stroke-width="2"/>
+<text x="120" y="1005" font-family="Arial, sans-serif" font-size="22" fill="#5b7280">Educational overview — not medical advice.</text>
+<text x="1800" y="1005" text-anchor="end" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#0e2a3b">gfgmed.com</text>
+
+</svg>

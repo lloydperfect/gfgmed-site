@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>GFG Med — Regenerative Product Supply for Clinics | Working Directly with Platinum Biologics</title>
+<meta name="description" content="GFG Med supplies licensed clinics with Platinum Biologics regenerative products — Wharton's Jelly scaffolds and cord-blood exosomes. cGMP manufacturing, third-party testing, MD-led support, overnight shipping." />
+<style>
+  :root{
+    --navy:#0e2a3b; --teal:#0f766e; --accent:#15a37f; --accent-dark:#0e7f63;
+    --bg:#f6f9f9; --surface:#ffffff; --ink:#15323f; --muted:#5b7280; --line:#e3ebec;
+    --radius:14px; --shadow:0 10px 30px rgba(14,42,59,.08); --max:1140px;
+    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
+  a{color:inherit;text-decoration:none}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
+  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
+  h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:.5rem}
+  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--accent)}
+  .lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
+  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.97rem;transition:.2s;cursor:pointer;border:none}
+  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(21,163,127,.35)}
+  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
+  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
+  .btn-ghost:hover{background:rgba(255,255,255,.12)}
+  .btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
+  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* Header */
+  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
+  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;color:var(--navy);letter-spacing:-.02em}
+  .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--accent));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem}
+  .navlinks{display:flex;gap:30px;align-items:center}
+  .navlinks a{color:var(--ink);font-weight:500;font-size:.96rem}
+  .navlinks a:hover{color:var(--accent)}
+  .nav-cta{padding:10px 20px}
+  .burger{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
+
+  /* Hero */
+  .hero{background:radial-gradient(1200px 500px at 70% -10%,#15506b 0%,var(--navy) 55%);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
+  .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(21,163,127,.25),transparent 65%)}
+  .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.4rem);max-width:16ch}
+  .hero .lead{color:#c9dbe2;font-size:1.18rem;margin:18px 0 30px;max-width:56ch}
+  .hero .eyebrow{color:#7fe3c4}
+  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
+  .hero-note{margin-top:22px;font-size:.86rem;color:#9fb8c1}
+
+  /* Trust bar */
+  .trust{background:var(--surface);border-bottom:1px solid var(--line)}
+  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 24px}
+  .trust .item{display:flex;gap:12px;align-items:flex-start}
+  .trust .ic{font-size:1.4rem;line-height:1}
+  .trust b{display:block;color:var(--navy);font-size:.96rem}
+  .trust span{color:var(--muted);font-size:.85rem}
+
+  section{padding:74px 0}
+  .section-head{text-align:center;max-width:64ch;margin:0 auto 44px}
+  .section-head .lead{margin:10px auto 0}
+
+  /* Products */
+  .grid{display:grid;gap:22px}
+  .products{grid-template-columns:repeat(4,1fr)}
+  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
+  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:transparent}
+  .pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#e7f6f0;color:var(--accent-dark);margin-bottom:12px}
+  .pill.exo{background:#eaf0fb;color:#3658a8}
+  .card h3{font-size:1.18rem;margin-bottom:6px}
+  .card .spec{color:var(--muted);font-size:.9rem;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
+  .card .spec b{color:var(--ink)}
+
+  /* Why */
+  .why{background:var(--surface)}
+  .why-grid{grid-template-columns:repeat(4,1fr)}
+  .why .card{background:var(--bg)}
+  .why .ic{width:46px;height:46px;border-radius:12px;background:#e7f6f0;display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+
+  /* Serve */
+  .serve-grid{grid-template-columns:repeat(3,1fr)}
+  .serve .card{padding:30px}
+  .serve h3{font-size:1.25rem;margin-bottom:8px}
+  .serve p{color:var(--muted);font-size:.94rem}
+  .serve .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+  .tag{font-size:.78rem;background:#eef3f4;color:var(--muted);padding:5px 11px;border-radius:999px}
+
+  /* About */
+  .about{background:linear-gradient(135deg,#103246,#0e2a3b);color:#fff}
+  .about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
+  .about h2{color:#fff}
+  .about p{color:#c9dbe2;margin-top:14px}
+  .about .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
+  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px}
+  .stat b{display:block;font-size:1.7rem;color:#7fe3c4}
+  .stat span{color:#aec4cd;font-size:.86rem}
+
+  /* Contact */
+  .contact-grid{grid-template-columns:1fr 1fr;gap:46px;align-items:start}
+  .contact-info p{color:var(--muted);margin:14px 0}
+  .contact-info .row{display:flex;gap:12px;align-items:center;margin:14px 0;font-weight:500;color:var(--navy)}
+  .contact-info .row .ic{font-size:1.2rem}
+  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
+  label{display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin:14px 0 6px}
+  input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--ink)}
+  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(21,163,127,.15)}
+  form .btn{margin-top:18px;width:100%}
+
+  /* Footer */
+  footer{background:var(--navy);color:#aec4cd;padding:50px 0 30px;font-size:.9rem}
+  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:24px}
+  .foot-brand{color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
+  .disclaimer{margin-top:20px;font-size:.8rem;color:#7f9aa4;max-width:75ch;line-height:1.6}
+  .copyright{margin-top:18px;font-size:.82rem;color:#7f9aa4}
+  .ph{background:#fff6d6;color:#7a5b00;padding:1px 6px;border-radius:5px;font-size:.85em}
+
+  @media(max-width:900px){
+    .trust .wrap{grid-template-columns:1fr 1fr}
+    .products,.why-grid{grid-template-columns:1fr 1fr}
+    .serve-grid{grid-template-columns:1fr}
+    .about .wrap,.contact-grid{grid-template-columns:1fr}
+  }
+  @media(max-width:640px){
+    .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
+    .navlinks.open{display:flex}
+    .burger{display:block}
+    .products,.why-grid,.trust .wrap{grid-template-columns:1fr}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top"><span class="mark">GFG</span> GFG&nbsp;Med</a>
+    <nav class="navlinks" id="menu">
+      <a href="#products">Products</a>
+      <a href="#why">Why GFG Med</a>
+      <a href="#serve">Who We Serve</a>
+      <a href="#about">About</a>
+      <a class="btn btn-primary nav-cta" href="#contact">Request Pricing</a>
+    </nav>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<main id="top">
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow">Working Directly with Platinum Biologics</p>
+      <h1>Regenerative product supply your clinic can trust.</h1>
+      <p class="lead">GFG Med supplies licensed clinics with premium Platinum Biologics regenerative products — Wharton's Jelly scaffolds and cord-blood exosomes — backed by cGMP manufacturing, third-party testing, and MD-led clinical support.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#contact">Request Pricing &amp; Product Sheets</a>
+        <a class="btn btn-ghost" href="#products">View Product Line</a>
+      </div>
+      <p class="hero-note">For licensed healthcare providers. Products intended for cosmetic, research, and/or homologous use.</p>
+    </div>
+  </section>
+
+  <!-- TRUST BAR -->
+  <div class="trust">
+    <div class="wrap">
+      <div class="item"><span class="ic">🏭</span><div><b>cGMP Manufactured</b><span>FDA-registered, ISO-class cleanrooms</span></div></div>
+      <div class="item"><span class="ic">🔬</span><div><b>Third-Party Tested</b><span>Full lot traceability</span></div></div>
+      <div class="item"><span class="ic">🩺</span><div><b>MD-Led Support</b><span>Physicians &amp; PhD scientists</span></div></div>
+      <div class="item"><span class="ic">🚚</span><div><b>Overnight Shipping</b><span>Validated cold-chain delivery</span></div></div>
+    </div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Product Line</p>
+        <h2>Platinum Biologics regenerative products</h2>
+        <p class="lead">A complete range of Wharton's Jelly–derived allografts and exosome formulations to fit your clinic's protocols.</p>
+      </div>
+      <div class="grid products">
+        <div class="card"><span class="pill">Cellular Allograft</span><h3>PRP Jelly</h3><p>Wharton's Jelly (cryo) for PRP replacement, hair &amp; cosmetic applications.</p><div class="spec"><b>3 ml / 70 mg</b> · intra-site, IM, topical / micro-needle</div></div>
+        <div class="card"><span class="pill">Cellular Allograft</span><h3>DPM</h3><p>Lyophilized Wharton's Jelly with an orthopedic focus.</p><div class="spec"><b>95 mg</b> · intra-site, IM, topical / micro-needle</div></div>
+        <div class="card"><span class="pill">Cellular Allograft</span><h3>Flex</h3><p>Wharton's Jelly (cryo) formulated for orthopedic applications.</p><div class="spec"><b>1 &amp; 2 ml · 150 mg/ml</b> · intra-site, intra-muscular</div></div>
+        <div class="card"><span class="pill">Cellular Allograft</span><h3>Nano Flow</h3><p>40M umbilical-cord growth factors in a tissue-free, ultra-filtered matrix.</p><div class="spec"><b>40M growth factors · 1 &amp; 2 ml</b> · broad application</div></div>
+        <div class="card"><span class="pill exo">Exosomes</span><h3>Xsomes</h3><p>Cord blood plasma exosomes (cryo) for hair, nerve, immune &amp; inflammation support.</p><div class="spec"><b>180B</b> · all applications</div></div>
+        <div class="card"><span class="pill exo">Exosomes</span><h3>Aer 90B</h3><p>Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p><div class="spec"><b>90B</b> · all + nebulizer</div></div>
+        <div class="card"><span class="pill exo">Exosomes</span><h3>Aer 50B</h3><p>Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p><div class="spec"><b>50B</b> · all + nebulizer</div></div>
+        <div class="card"><span class="pill exo">Exosomes</span><h3>EX</h3><p>Umbilical-cord exosomes (lyophilized) for hair &amp; cosmetic use.</p><div class="spec"><b>30B powder</b> · topical, micro-needling</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY -->
+  <section id="why" class="why">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Why GFG Med</p>
+        <h2>A supply partner, not just a vendor</h2>
+      </div>
+      <div class="grid why-grid">
+        <div class="card"><div class="ic">✅</div><h3>Quality &amp; Sourcing</h3><p>cGMP manufacturing in FDA-registered ISO-class cleanrooms, rigorous donor screening, third-party testing, and full lot traceability.</p></div>
+        <div class="card"><div class="ic">🧪</div><h3>Clinical Support</h3><p>Direct access to MD-led support — physicians and post-doctoral scientists for handling and protocol questions.</p></div>
+        <div class="card"><div class="ic">💲</div><h3>Competitive Pricing</h3><p>Premium regenerative products kept affordable, so quality never forces a compromise on cost.</p></div>
+        <div class="card"><div class="ic">📦</div><h3>Reliable Logistics</h3><p>Validated overnight shipping with proper cold-chain handling and a responsive ordering process.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVE -->
+  <section id="serve" class="serve">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="eyebrow">Who We Serve</p>
+        <h2>Built for the clinics offering regenerative options</h2>
+      </div>
+      <div class="grid serve-grid">
+        <div class="card"><h3>Med Spas &amp; Aesthetics</h3><p>Hair and cosmetic-focused products for aesthetic and wellness practices.</p><div class="tags"><span class="tag">PRP Jelly</span><span class="tag">EX</span><span class="tag">Xsomes</span></div></div>
+        <div class="card"><h3>Orthopedic &amp; Pain</h3><p>Allografts formulated for orthopedic and musculoskeletal applications.</p><div class="tags"><span class="tag">Flex</span><span class="tag">DPM</span></div></div>
+        <div class="card"><h3>Functional &amp; Wellness</h3><p>Broad-application formulations for functional medicine, IV and regenerative clinics.</p><div class="tags"><span class="tag">Nano Flow</span><span class="tag">Aer</span><span class="tag">Xsomes</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="about">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow" style="color:#7fe3c4">About GFG Med</p>
+        <h2>Your link to premium regenerative biologics</h2>
+        <p>GFG Med works directly with Platinum Biologics, helping licensed clinics across Utah and beyond bring high-quality regenerative products into their practice. We handle sourcing, logistics, and clinical-support coordination so your team can focus on patient care.</p>
+        <p>Every product is manufactured to exacting standards — cGMP, FDA-registered ISO cleanrooms, third-party testing, and full lot traceability — and intended strictly for licensed providers under cosmetic, research, and/or homologous use.</p>
+      </div>
+      <div class="stats">
+        <div class="stat"><b>cGMP</b><span>FDA-registered manufacturing</span></div>
+        <div class="stat"><b>8+</b><span>Products across allografts &amp; exosomes</span></div>
+        <div class="stat"><b>24 hr</b><span>Validated overnight shipping</span></div>
+        <div class="stat"><b>MD-led</b><span>Clinical support access</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact">
+    <div class="wrap">
+      <div class="grid contact-grid">
+        <div class="contact-info">
+          <p class="eyebrow">Get Started</p>
+          <h2>Request pricing &amp; product sheets</h2>
+          <p>Tell us a bit about your clinic and we'll send current pricing, product sheets, and connect you with clinical support. For licensed healthcare providers only.</p>
+          <div class="row"><span class="ic">✉️</span> info@gfgmed.com</div>
+          <div class="row"><span class="ic">📞</span> <a href="tel:+13852509547">+1 385 250 9547</a></div>
+          <div class="row"><span class="ic">📍</span> 3469 Sioux Circle, Provo, UT 84604</div>
+        </div>
+        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+          <input type="hidden" name="form-name" value="contact" />
+          <p style="display:none"><label>Leave this empty: <input name="bot-field" /></label></p>
+          <label for="name">Name</label>
+          <input id="name" name="name" required />
+          <label for="clinic">Clinic / Practice</label>
+          <input id="clinic" name="clinic" required />
+          <label for="email">Work email</label>
+          <input id="email" name="email" type="email" required />
+          <label for="phone">Phone</label>
+          <input id="phone" name="phone" />
+          <label for="interest">I'm interested in</label>
+          <select id="interest" name="interest">
+            <option>Cellular allografts (PRP Jelly, DPM, Flex, Nano Flow)</option>
+            <option>Exosomes (Xsomes, Aer, EX)</option>
+            <option>Full product line &amp; pricing</option>
+            <option>Clinical support / questions</option>
+          </select>
+          <label for="msg">Message</label>
+          <textarea id="msg" name="message" rows="4"></textarea>
+          <button class="btn btn-primary" type="submit">Send Request</button>
+        </form>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-top">
+      <div>
+        <div class="foot-brand"><span class="mark">GFG</span> GFG Med</div>
+        <p style="margin-top:10px;max-width:40ch">Working directly with Platinum Biologics to supply regenerative products for licensed clinics.</p>
+      </div>
+      <div>
+        <div class="row" style="margin:4px 0">✉️ info@gfgmed.com</div>
+        <div class="row" style="margin:4px 0">📞 <a href="tel:+13852509547">+1 385 250 9547</a></div>
+        <div class="row" style="margin:4px 0">📍 3469 Sioux Circle, Provo, UT 84604</div>
+      </div>
+    </div>
+    <p class="disclaimer">Disclaimer: GFG Med distributes regenerative products to licensed healthcare providers only. All products are intended for cosmetic, research, and/or homologous use. Nothing on this site is medical advice or a claim to diagnose, treat, cure, or prevent any disease. Clinical decisions are the sole responsibility of the treating provider.</p>
+    <p class="copyright">© <span id="yr"></span> GFG Med. All rights reserved.</p>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('burger').addEventListener('click',function(){
+    document.getElementById('menu').classList.toggle('open');
+  });
+  document.querySelectorAll('#menu a').forEach(function(a){
+    a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});
+  });
+  document.getElementById('yr').textContent=new Date().getFullYear();
+</script>
+</body>
+</html>
