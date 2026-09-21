@@ -5,305 +5,1302 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>GFG Med — Regenerative Product Supply for Clinics | Working Directly with Platinum Biologics</title>
 <meta name="description" content="GFG Med supplies licensed clinics with Platinum Biologics regenerative products — Wharton's Jelly scaffolds and cord-blood exosomes. cGMP manufacturing, third-party testing, MD-led support, overnight shipping." />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
 <style>
-  :root{
-    --navy:#0e2a3b; --teal:#0f766e; --accent:#15a37f; --accent-dark:#0e7f63;
-    --bg:#f6f9f9; --surface:#ffffff; --ink:#15323f; --muted:#5b7280; --line:#e3ebec;
-    --radius:14px; --shadow:0 10px 30px rgba(14,42,59,.08); --max:1140px;
-    --font:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  :root {
+    --void: #061114;
+    --void-deep: #03080a;
+    --panel: #0a181c;
+    --panel-2: #0e2226;
+    --ink: #e8f2ef;
+    --muted: #8aa3a0;
+    --teal: #0f766e;
+    --accent: #15a37f;
+    --mint: #9fd9c8;
+    --mint-soft: rgba(159, 217, 200, 0.14);
+    --line: rgba(143, 168, 165, 0.22);
+    --r: 5px;
+    --rb: 6px;
+    --cell-dur: 1600ms;
+    --reveal-delay: 1600ms;
+    --stagger: 120ms;
+    --reveal-fade: 480ms;
+    --max: 1280px;
   }
-  *{box-sizing:border-box;margin:0;padding:0}
-  html{scroll-behavior:smooth}
-  body{font-family:var(--font);color:var(--ink);background:var(--bg);line-height:1.6;-webkit-font-smoothing:antialiased}
-  a{color:inherit;text-decoration:none}
-  .wrap{max-width:var(--max);margin:0 auto;padding:0 24px}
-  h1,h2,h3{line-height:1.15;letter-spacing:-.02em;color:var(--navy)}
-  h2{font-size:clamp(1.6rem,3vw,2.3rem);margin-bottom:.5rem}
-  .eyebrow{text-transform:uppercase;letter-spacing:.14em;font-size:.78rem;font-weight:700;color:var(--accent)}
-  .lead{color:var(--muted);font-size:1.08rem;max-width:62ch}
-  .btn{display:inline-block;padding:13px 26px;border-radius:999px;font-weight:600;font-size:.97rem;transition:.2s;cursor:pointer;border:none}
-  .btn-primary{background:var(--accent);color:#fff;box-shadow:0 6px 18px rgba(21,163,127,.35)}
-  .btn-primary:hover{background:var(--accent-dark);transform:translateY(-1px)}
-  .btn-ghost{background:transparent;border:1.5px solid rgba(255,255,255,.4);color:#fff}
-  .btn-ghost:hover{background:rgba(255,255,255,.12)}
-  .btn-outline{background:#fff;border:1.5px solid var(--line);color:var(--navy)}
-  .btn-outline:hover{border-color:var(--accent);color:var(--accent)}
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "IBM Plex Sans", system-ui, sans-serif;
+    background: var(--void-deep);
+    color: var(--ink);
+    -webkit-font-smoothing: antialiased;
+    line-height: 1.5;
+  }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 40px; }
 
-  /* Header */
-  header{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-  .brand{display:flex;align-items:center;gap:11px;font-weight:800;font-size:1.22rem;color:var(--navy);letter-spacing:-.02em}
-  .mark{width:38px;height:38px;border-radius:10px;background:linear-gradient(135deg,var(--teal),var(--accent));display:grid;place-items:center;color:#fff;font-weight:800;font-size:1rem}
-  .navlinks{display:flex;gap:30px;align-items:center}
-  .navlinks a{color:var(--ink);font-weight:500;font-size:.96rem}
-  .navlinks a:hover{color:var(--accent)}
-  .nav-cta{padding:10px 20px}
-  .burger{display:none;background:none;border:none;font-size:1.6rem;color:var(--navy);cursor:pointer}
+  /* ——— Top field-manual bar ——— */
+  .fm-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 40px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+    max-width: var(--max);
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+  }
+  .fm-badge {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+    border: 1px solid var(--line);
+    padding: 6px 12px;
+    border-radius: var(--r);
+    background: var(--void-deep);
+  }
+  .fm-badge span { color: var(--accent); }
+  .fm-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+  }
 
-  /* Hero */
-  .hero{background:radial-gradient(1200px 500px at 70% -10%,#15506b 0%,var(--navy) 55%);color:#fff;padding:84px 0 96px;position:relative;overflow:hidden}
-  .hero:after{content:"";position:absolute;right:-120px;top:-120px;width:480px;height:480px;border-radius:50%;background:radial-gradient(circle,rgba(21,163,127,.25),transparent 65%)}
-  .hero h1{color:#fff;font-size:clamp(2.1rem,4.6vw,3.4rem);max-width:16ch}
-  .hero .lead{color:#c9dbe2;font-size:1.18rem;margin:18px 0 30px;max-width:56ch}
-  .hero .eyebrow{color:#7fe3c4}
-  .hero-actions{display:flex;gap:14px;flex-wrap:wrap}
-  .hero-note{margin-top:22px;font-size:.86rem;color:#9fb8c1}
+  /* ——— Nav ——— */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(6, 17, 20, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 40px;
+    max-width: var(--max);
+    margin: 0 auto;
+  }
+  .brand {
+    display: flex;
+    align-items: baseline;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 15px;
+    letter-spacing: -0.02em;
+  }
+  .brand .mark {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: var(--void-deep);
+    background: var(--accent);
+    padding: 4px 8px;
+    border-radius: 4px;
+  }
+  .nav-links {
+    display: flex;
+    gap: 24px;
+    align-items: center;
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--muted);
+  }
+  .nav-links a:hover { color: var(--ink); }
+  .nav-cta {
+    padding: 8px 14px;
+    border: 1px solid var(--accent);
+    border-radius: var(--rb);
+    color: var(--mint) !important;
+    font-weight: 600;
+  }
+  .nav-cta:hover { background: rgba(21, 163, 127, 0.12); }
+  .burger {
+    display: none;
+    background: none;
+    border: 0;
+    width: 36px;
+    height: 36px;
+    padding: 8px;
+    cursor: pointer;
+    position: relative;
+  }
+  .burger span,
+  .burger span:before,
+  .burger span:after {
+    display: block;
+    height: 1.5px;
+    background: var(--ink);
+    width: 18px;
+    position: absolute;
+    left: 9px;
+  }
+  .burger span { top: 17px; }
+  .burger span:before { content: ""; top: -6px; }
+  .burger span:after { content: ""; top: 6px; }
 
-  /* Trust bar */
-  .trust{background:var(--surface);border-bottom:1px solid var(--line)}
-  .trust .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;padding:26px 24px}
-  .trust .item{display:flex;gap:12px;align-items:flex-start}
-  .trust .ic{font-size:1.4rem;line-height:1}
-  .trust b{display:block;color:var(--navy);font-size:.96rem}
-  .trust span{color:var(--muted);font-size:.85rem}
+  /* ——— Hero ——— */
+  .hero {
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 0;
+    min-height: calc(100vh - 118px);
+    position: relative;
+    max-width: var(--max);
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background:
+      radial-gradient(ellipse 70% 50% at 78% 42%, rgba(15, 118, 110, 0.12), transparent 55%),
+      radial-gradient(ellipse 50% 40% at 20% 80%, rgba(21, 163, 127, 0.06), transparent 50%),
+      var(--void);
+  }
+  .cell-stage {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    overflow: hidden;
+    z-index: 0;
+  }
+  .cell-stage svg {
+    position: absolute;
+    right: -2%;
+    top: 50%;
+    transform: translateY(-50%);
+    width: min(58%, 620px);
+    height: auto;
+    opacity: 0.95;
+  }
+  .cell-glow {
+    position: absolute;
+    right: 8%;
+    top: 38%;
+    width: 340px;
+    height: 340px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(21, 163, 127, 0.16) 0%, transparent 68%);
+    filter: blur(2px);
+    animation: glow-in var(--cell-dur) ease-out both;
+  }
+  .hero-copy {
+    position: relative;
+    z-index: 1;
+    padding: 64px 40px;
+    border-right: 1px solid var(--line);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    background: linear-gradient(90deg, rgba(6, 17, 20, 0.92) 0%, rgba(6, 17, 20, 0.55) 70%, transparent 100%);
+  }
+  .reveal {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: reveal-in var(--reveal-fade) cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .reveal-1 { animation-delay: calc(var(--reveal-delay) + 0ms); }
+  .reveal-2 { animation-delay: calc(var(--reveal-delay) + var(--stagger)); }
+  .reveal-3 { animation-delay: calc(var(--reveal-delay) + 2 * var(--stagger)); }
+  .reveal-4 { animation-delay: calc(var(--reveal-delay) + 3 * var(--stagger)); }
+  .reveal-5 { animation-delay: calc(var(--reveal-delay) + 4 * var(--stagger)); }
+  .reveal-rail { animation-delay: calc(var(--reveal-delay) + 2 * var(--stagger)); }
 
-  section{padding:74px 0}
-  .section-head{text-align:center;max-width:64ch;margin:0 auto 44px}
-  .section-head .lead{margin:10px auto 0}
+  @keyframes reveal-in {
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes glow-in {
+    0% { opacity: 0; transform: scale(0.6); }
+    55% { opacity: 1; transform: scale(1.05); }
+    100% { opacity: 0.85; transform: scale(1); }
+  }
+
+  .eyebrow {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .eyebrow::before {
+    content: "";
+    width: 24px;
+    height: 1px;
+    background: var(--teal);
+  }
+  h1 {
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.9rem, 3.2vw, 2.65rem);
+    line-height: 1.18;
+    letter-spacing: -0.02em;
+    color: var(--ink);
+    max-width: 18ch;
+    margin-bottom: 24px;
+  }
+  h2 {
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+  h3 { font-size: 1.05rem; font-weight: 600; letter-spacing: -0.01em; }
+  .lead {
+    font-size: 16px;
+    color: var(--muted);
+    max-width: 48ch;
+    margin-bottom: 40px;
+    line-height: 1.65;
+  }
+  .lead strong { color: var(--mint); font-weight: 600; }
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 12px 20px;
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 14px;
+    font-weight: 600;
+    border-radius: var(--rb);
+    border: 1px solid transparent;
+    cursor: pointer;
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn-primary {
+    background: var(--accent);
+    color: #041210;
+    border-color: var(--accent);
+  }
+  .btn-primary:hover { background: var(--teal); border-color: var(--teal); color: #fff; }
+  .btn-ghost {
+    background: transparent;
+    color: var(--ink);
+    border-color: var(--line);
+  }
+  .btn-ghost:hover { border-color: var(--accent); color: var(--mint); }
+  .disclaimer-hero {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.55;
+    max-width: 52ch;
+    padding-top: 16px;
+    border-top: 1px solid var(--line);
+  }
+
+  .hero-rail {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 48px 32px 40px;
+    background: linear-gradient(180deg, transparent 0%, rgba(3, 8, 10, 0.55) 45%, rgba(3, 8, 10, 0.88) 100%);
+  }
+  .rail-panel {
+    border: 1px solid var(--line);
+    border-radius: var(--rb);
+    background: rgba(10, 24, 28, 0.82);
+    backdrop-filter: blur(6px);
+    overflow: hidden;
+  }
+  .rail-head {
+    padding: 18px 22px 14px;
+    border-bottom: 1px solid var(--line);
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  .rail-head h2 {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+  .rail-head .count {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+  }
+  .sku-list { list-style: none; max-height: 340px; overflow: auto; }
+  .sku-list li {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 8px 16px;
+    padding: 12px 22px;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .sku-list li:last-child { border-bottom: none; }
+  .sku-name {
+    font-weight: 600;
+    font-size: 13px;
+    color: var(--ink);
+    letter-spacing: -0.01em;
+  }
+  .sku-type {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 3px;
+  }
+  .sku-spec {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    text-align: right;
+    line-height: 1.45;
+    max-width: 20ch;
+  }
+  .rail-foot {
+    padding: 14px 22px;
+    border-top: 1px solid var(--line);
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+    background: rgba(3, 8, 10, 0.5);
+  }
+  .rail-foot b { color: var(--mint); font-weight: 600; }
+
+  /* ——— Cell SVG ——— */
+  .cell-svg .membrane {
+    fill: none;
+    stroke: var(--teal);
+    stroke-width: 1.25;
+    stroke-linecap: round;
+    vector-effect: non-scaling-stroke;
+  }
+  .cell-svg .membrane-soft {
+    fill: rgba(15, 118, 110, 0.06);
+    stroke: rgba(21, 163, 127, 0.45);
+    stroke-width: 1;
+  }
+  .cell-svg .nucleus {
+    fill: rgba(21, 163, 127, 0.35);
+    stroke: var(--accent);
+    stroke-width: 0.9;
+  }
+  .cell-svg .organelle {
+    fill: none;
+    stroke: rgba(159, 217, 200, 0.55);
+    stroke-width: 0.7;
+  }
+  .cell-svg .hairline {
+    stroke: rgba(159, 217, 200, 0.22);
+    stroke-width: 0.5;
+    fill: none;
+  }
+  .cell-svg .label-mono {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 9px;
+    fill: rgba(159, 217, 200, 0.45);
+    letter-spacing: 0.12em;
+  }
+  .c-parent {
+    transform-origin: 280px 220px;
+    animation: parent-cycle var(--cell-dur) cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .c-parent .membrane { animation: stroke-draw 700ms ease-out both; stroke-dasharray: 280; stroke-dashoffset: 280; }
+  .c-parent .nucleus { animation: nuc-in 500ms ease-out 280ms both; }
+  .c-parent .organelle { animation: nuc-in 450ms ease-out 380ms both; }
+  .c-daughter-a, .c-daughter-b { transform-origin: center; opacity: 0; }
+  .c-daughter-a { animation: daughter-a var(--cell-dur) cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .c-daughter-b { animation: daughter-b var(--cell-dur) cubic-bezier(0.4, 0, 0.2, 1) both; }
+  .c-bud {
+    opacity: 0;
+    transform-origin: 380px 140px;
+    animation: bud-in var(--cell-dur) cubic-bezier(0.4, 0, 0.2, 1) both;
+  }
+  .c-colony { opacity: 0; animation: colony-in var(--cell-dur) ease-out both; }
+  .cell-idle {
+    transform-origin: 300px 220px;
+    animation: idle-breathe 7.5s ease-in-out calc(var(--cell-dur) + 200ms) infinite;
+  }
+  @keyframes stroke-draw { to { stroke-dashoffset: 0; } }
+  @keyframes nuc-in {
+    from { opacity: 0; transform: scale(0.4); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  @keyframes parent-cycle {
+    0%   { opacity: 0; transform: scale(0.15); }
+    18%  { opacity: 1; transform: scale(1); }
+    42%  { opacity: 1; transform: scale(1.08, 1.02); }
+    58%  { opacity: 1; transform: scale(1.22, 0.88); }
+    72%  { opacity: 0.35; transform: scale(1.35, 0.72); }
+    88%, 100% { opacity: 0; transform: scale(1.4, 0.55); }
+  }
+  @keyframes daughter-a {
+    0%, 55% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+    68% { opacity: 1; transform: translate(-48px, -18px) scale(0.85); }
+    100% { opacity: 1; transform: translate(-58px, -22px) scale(1); }
+  }
+  @keyframes daughter-b {
+    0%, 55% { opacity: 0; transform: translate(0, 0) scale(0.35); }
+    68% { opacity: 1; transform: translate(52px, 20px) scale(0.85); }
+    100% { opacity: 1; transform: translate(62px, 26px) scale(1); }
+  }
+  @keyframes bud-in {
+    0%, 72% { opacity: 0; transform: scale(0.2); }
+    88% { opacity: 0.9; transform: scale(1.05); }
+    100% { opacity: 1; transform: scale(1); }
+  }
+  @keyframes colony-in {
+    0%, 78% { opacity: 0; }
+    100% { opacity: 1; }
+  }
+  @keyframes idle-breathe {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.018); }
+  }
+
+  /* ——— Page shell below hero ——— */
+  .page-band {
+    max-width: var(--max);
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background: var(--void);
+  }
+  section { padding: 72px 0; }
+  .section-rule { border-top: 1px solid var(--line); }
+  .section-kicker {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 12px;
+  }
+  .section-lead {
+    color: var(--muted);
+    max-width: 54ch;
+    margin-top: 12px;
+    line-height: 1.65;
+  }
+
+  /* Trust / chips */
+  .trust {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    align-items: start;
+    padding: 28px 40px;
+    border-bottom: 1px solid var(--line);
+    background: var(--panel);
+  }
+  .trust-label {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted);
+    padding-top: 8px;
+  }
+  .chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .chip {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--mint);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 8px 12px;
+    background: var(--void-deep);
+  }
+  .chip b { color: var(--ink); font-weight: 600; }
 
   /* Products */
-  .grid{display:grid;gap:22px}
-  .products{grid-template-columns:repeat(4,1fr)}
-  .card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:24px;transition:.2s}
-  .card:hover{box-shadow:var(--shadow);transform:translateY(-3px);border-color:transparent}
-  .pill{display:inline-block;font-size:.72rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;padding:4px 10px;border-radius:999px;background:#e7f6f0;color:var(--accent-dark);margin-bottom:12px}
-  .pill.exo{background:#eaf0fb;color:#3658a8}
-  .card h3{font-size:1.18rem;margin-bottom:6px}
-  .card .spec{color:var(--muted);font-size:.9rem;margin-top:10px;border-top:1px dashed var(--line);padding-top:10px}
-  .card .spec b{color:var(--ink)}
+  .products-head {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 40px;
+    align-items: end;
+    margin-bottom: 36px;
+  }
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: flex-end;
+  }
+  .filter {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 8px 12px;
+    cursor: pointer;
+  }
+  .filter:hover { color: var(--ink); border-color: var(--accent); }
+  .filter.is-active {
+    color: var(--void-deep);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .spec-sheet { border-top: 1px solid var(--line); }
+  .spec-row {
+    display: grid;
+    grid-template-columns: 140px 1fr 220px;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+    align-items: start;
+  }
+  .spec-row[hidden] { display: none; }
+  .spec-name { font-size: 1.12rem; font-weight: 600; }
+  .spec-cat {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-top: 4px;
+  }
+  .spec-copy { color: var(--muted); font-size: 14.5px; line-height: 1.6; }
+  .spec-meta {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    color: var(--mint);
+    text-align: right;
+    line-height: 1.5;
+  }
 
-  /* Why */
-  .why{background:var(--surface)}
-  .why-grid{grid-template-columns:repeat(4,1fr)}
-  .why .card{background:var(--bg)}
-  .why .ic{width:46px;height:46px;border-radius:12px;background:#e7f6f0;display:grid;place-items:center;font-size:1.4rem;margin-bottom:14px}
+  /* Why — editorial split, not card farm */
+  .why-grid {
+    display: grid;
+    grid-template-columns: 0.85fr 1.15fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .why-list { list-style: none; border-top: 1px solid var(--line); }
+  .why-list li {
+    display: grid;
+    grid-template-columns: 48px 1fr;
+    gap: 16px;
+    padding: 22px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .why-num {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--accent);
+    letter-spacing: 0.08em;
+    padding-top: 3px;
+  }
+  .why-list p { color: var(--muted); margin-top: 6px; font-size: 14.5px; }
 
   /* Serve */
-  .serve-grid{grid-template-columns:repeat(3,1fr)}
-  .serve .card{padding:30px}
-  .serve h3{font-size:1.25rem;margin-bottom:8px}
-  .serve p{color:var(--muted);font-size:.94rem}
-  .serve .tags{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
-  .tag{font-size:.78rem;background:#eef3f4;color:var(--muted);padding:5px 11px;border-radius:999px}
+  .serve-split {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    border-top: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    margin-top: 36px;
+  }
+  .serve-col {
+    padding: 32px 28px 32px 0;
+    border-right: 1px solid var(--line);
+  }
+  .serve-col:last-child { border-right: none; padding-right: 0; }
+  .serve-col:first-child { padding-left: 0; }
+  .serve-col p { color: var(--muted); margin: 10px 0 16px; font-size: 14.5px; }
+  .serve-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .tag {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--mint);
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    padding: 5px 9px;
+  }
 
   /* About */
-  .about{background:linear-gradient(135deg,#103246,#0e2a3b);color:#fff}
-  .about .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:50px;align-items:center}
-  .about h2{color:#fff}
-  .about p{color:#c9dbe2;margin-top:14px}
-  .about .stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:8px}
-  .stat{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:var(--radius);padding:22px}
-  .stat b{display:block;font-size:1.7rem;color:#7fe3c4}
-  .stat span{color:#aec4cd;font-size:.86rem}
+  .about {
+    background:
+      radial-gradient(ellipse 60% 80% at 90% 20%, rgba(15, 118, 110, 0.12), transparent 50%),
+      var(--panel);
+  }
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1.2fr 0.8fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .about p { color: var(--muted); margin-top: 14px; }
+  .stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1px;
+    background: var(--line);
+    border: 1px solid var(--line);
+    border-radius: var(--rb);
+    overflow: hidden;
+  }
+  .stat {
+    background: var(--void-deep);
+    padding: 22px;
+  }
+  .stat b {
+    display: block;
+    font-family: "IBM Plex Serif", Georgia, serif;
+    font-size: 1.55rem;
+    color: var(--mint);
+    font-weight: 600;
+  }
+  .stat span {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.04em;
+  }
 
   /* Contact */
-  .contact-grid{grid-template-columns:1fr 1fr;gap:46px;align-items:start}
-  .contact-info p{color:var(--muted);margin:14px 0}
-  .contact-info .row{display:flex;gap:12px;align-items:center;margin:14px 0;font-weight:500;color:var(--navy)}
-  .contact-info .row .ic{font-size:1.2rem}
-  form{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:28px;box-shadow:var(--shadow)}
-  label{display:block;font-size:.85rem;font-weight:600;color:var(--navy);margin:14px 0 6px}
-  input,textarea,select{width:100%;padding:12px 14px;border:1px solid var(--line);border-radius:10px;font-family:inherit;font-size:.95rem;color:var(--ink)}
-  input:focus,textarea:focus,select:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(21,163,127,.15)}
-  form .btn{margin-top:18px;width:100%}
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 48px;
+    align-items: start;
+  }
+  .contact-info p { color: var(--muted); margin: 14px 0 28px; max-width: 46ch; }
+  .vcard { list-style: none; border-top: 1px solid var(--line); }
+  .vcard li {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 12px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+    font-size: 14.5px;
+  }
+  .vcard .lbl {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    padding-top: 4px;
+  }
+  form {
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: var(--rb);
+    padding: 28px;
+  }
+  label {
+    display: block;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin: 14px 0 6px;
+  }
+  label:first-of-type { margin-top: 0; }
+  input, textarea, select {
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid var(--line);
+    border-radius: var(--r);
+    font-family: "IBM Plex Sans", sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    background: var(--void-deep);
+  }
+  input:focus, textarea:focus, select:focus {
+    outline: none;
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(21, 163, 127, 0.15);
+  }
+  select option { background: var(--void-deep); color: var(--ink); }
+  form .btn { margin-top: 18px; width: 100%; }
 
   /* Footer */
-  footer{background:var(--navy);color:#aec4cd;padding:50px 0 30px;font-size:.9rem}
-  .foot-top{display:flex;justify-content:space-between;gap:30px;flex-wrap:wrap;border-bottom:1px solid rgba(255,255,255,.1);padding-bottom:24px}
-  .foot-brand{color:#fff;font-weight:800;font-size:1.15rem;display:flex;align-items:center;gap:10px}
-  .disclaimer{margin-top:20px;font-size:.8rem;color:#7f9aa4;max-width:75ch;line-height:1.6}
-  .copyright{margin-top:18px;font-size:.82rem;color:#7f9aa4}
-  .ph{background:#fff6d6;color:#7a5b00;padding:1px 6px;border-radius:5px;font-size:.85em}
-
-  @media(max-width:900px){
-    .trust .wrap{grid-template-columns:1fr 1fr}
-    .products,.why-grid{grid-template-columns:1fr 1fr}
-    .serve-grid{grid-template-columns:1fr}
-    .about .wrap,.contact-grid{grid-template-columns:1fr}
+  footer {
+    max-width: var(--max);
+    margin: 0 auto;
+    border-left: 1px solid var(--line);
+    border-right: 1px solid var(--line);
+    background: var(--void-deep);
+    color: var(--muted);
+    padding: 48px 40px 32px;
+    font-size: 14px;
   }
-  @media(max-width:640px){
-    .navlinks{display:none;position:absolute;top:72px;left:0;right:0;background:#fff;flex-direction:column;padding:18px 24px;gap:16px;border-bottom:1px solid var(--line);box-shadow:var(--shadow)}
-    .navlinks.open{display:flex}
-    .burger{display:block}
-    .products,.why-grid,.trust .wrap{grid-template-columns:1fr}
+  .foot-top {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+    flex-wrap: wrap;
+    border-bottom: 1px solid var(--line);
+    padding-bottom: 24px;
+  }
+  .foot-copy { margin-top: 10px; max-width: 42ch; font-size: 13.5px; }
+  .foot-vcard {
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 12px;
+    line-height: 1.9;
+  }
+  .legal {
+    margin-top: 20px;
+    font-size: 12px;
+    color: #6d8582;
+    max-width: 78ch;
+    line-height: 1.65;
+  }
+  .copyright {
+    margin-top: 16px;
+    font-family: "IBM Plex Mono", monospace;
+    font-size: 11px;
+    letter-spacing: 0.04em;
+  }
+
+  /* Reduced motion: final frame + all text immediately */
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .reveal,
+    .reveal-1, .reveal-2, .reveal-3, .reveal-4, .reveal-5, .reveal-rail,
+    .cell-glow,
+    .c-parent, .c-parent .membrane, .c-parent .nucleus, .c-parent .organelle,
+    .c-daughter-a, .c-daughter-b, .c-bud, .c-colony,
+    .cell-idle {
+      animation: none !important;
+    }
+    .reveal,
+    .reveal-1, .reveal-2, .reveal-3, .reveal-4, .reveal-5, .reveal-rail {
+      opacity: 1;
+      transform: none;
+    }
+    .cell-glow { opacity: 0.75; transform: none; }
+    .c-parent { opacity: 0; }
+    .c-daughter-a {
+      opacity: 1;
+      transform: translate(-58px, -22px) scale(1);
+    }
+    .c-daughter-b {
+      opacity: 1;
+      transform: translate(62px, 26px) scale(1);
+    }
+    .c-bud, .c-colony { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 980px) {
+    .hero { grid-template-columns: 1fr; min-height: 0; }
+    .hero-copy {
+      border-right: none;
+      border-bottom: 1px solid var(--line);
+      padding: 40px 24px;
+      background: rgba(6, 17, 20, 0.88);
+    }
+    .cell-stage svg {
+      width: 70%;
+      right: 50%;
+      transform: translate(50%, -50%);
+      top: 22%;
+      opacity: 0.55;
+    }
+    .hero-rail { padding: 24px; }
+    .fm-bar, .nav, .wrap, footer, .trust { padding-left: 24px; padding-right: 24px; }
+    .products-head, .why-grid, .about-grid, .contact-grid { grid-template-columns: 1fr; }
+    .filters { justify-content: flex-start; }
+    .spec-row { grid-template-columns: 1fr; gap: 8px; }
+    .spec-meta { text-align: left; }
+    .serve-split { grid-template-columns: 1fr; }
+    .serve-col { border-right: none; border-bottom: 1px solid var(--line); padding: 24px 0; }
+    .serve-col:last-child { border-bottom: none; }
+    .trust { grid-template-columns: 1fr; gap: 14px; }
+  }
+  @media (max-width: 720px) {
+    .nav-links {
+      display: none;
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background: var(--panel);
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 16px 24px 20px;
+      gap: 14px;
+      border-bottom: 1px solid var(--line);
+    }
+    .nav-links.open { display: flex; }
+    .burger { display: block; }
+    .fm-meta { display: none; }
+    .stats { grid-template-columns: 1fr; }
   }
 </style>
 </head>
 <body>
-<header>
-  <div class="wrap nav">
-    <a class="brand" href="#top"><span class="mark">GFG</span> GFG&nbsp;Med</a>
-    <nav class="navlinks" id="menu">
-      <a href="#products">Products</a>
-      <a href="#why">Why GFG Med</a>
-      <a href="#serve">Who We Serve</a>
-      <a href="#about">About</a>
-      <a class="btn btn-primary nav-cta" href="#contact">Request Pricing</a>
-    </nav>
-    <button class="burger" id="burger" aria-label="Menu">☰</button>
-  </div>
-</header>
-
-<main id="top">
-  <!-- HERO -->
-  <section class="hero">
-    <div class="wrap">
-      <p class="eyebrow">Working Directly with Platinum Biologics</p>
-      <h1>Regenerative product supply your clinic can trust.</h1>
-      <p class="lead">GFG Med supplies licensed clinics with premium Platinum Biologics regenerative products — Wharton's Jelly scaffolds and cord-blood exosomes — backed by cGMP manufacturing, third-party testing, and MD-led clinical support.</p>
-      <div class="hero-actions">
-        <a class="btn btn-primary" href="#contact">Request Pricing &amp; Product Sheets</a>
-        <a class="btn btn-ghost" href="#products">View Product Line</a>
-      </div>
-      <p class="hero-note">For licensed healthcare providers. Products intended for cosmetic, research, and/or homologous use.</p>
-    </div>
-  </section>
-
-  <!-- TRUST BAR -->
-  <div class="trust">
-    <div class="wrap">
-      <div class="item"><span class="ic">🏭</span><div><b>cGMP Manufactured</b><span>FDA-registered, ISO-class cleanrooms</span></div></div>
-      <div class="item"><span class="ic">🔬</span><div><b>Third-Party Tested</b><span>Full lot traceability</span></div></div>
-      <div class="item"><span class="ic">🩺</span><div><b>MD-Led Support</b><span>Physicians &amp; PhD scientists</span></div></div>
-      <div class="item"><span class="ic">🚚</span><div><b>Overnight Shipping</b><span>Validated cold-chain delivery</span></div></div>
-    </div>
+  <div class="fm-bar">
+    <div class="fm-badge">FIELD MANUAL · <span>GFG MED</span></div>
+    <div class="fm-meta">cGMP · THIRD-PARTY TESTED · MD-LED</div>
   </div>
 
-  <!-- PRODUCTS -->
-  <section id="products">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Product Line</p>
-        <h2>Platinum Biologics regenerative products</h2>
-        <p class="lead">A complete range of Wharton's Jelly–derived allografts and exosome formulations to fit your clinic's protocols.</p>
-      </div>
-      <div class="grid products">
-        <div class="card"><span class="pill">Cellular Allograft</span><h3>PRP Jelly</h3><p>Wharton's Jelly (cryo) for PRP replacement, hair &amp; cosmetic applications.</p><div class="spec"><b>3 ml / 70 mg</b> · intra-site, IM, topical / micro-needle</div></div>
-        <div class="card"><span class="pill">Cellular Allograft</span><h3>DPM</h3><p>Lyophilized Wharton's Jelly with an orthopedic focus.</p><div class="spec"><b>95 mg</b> · intra-site, IM, topical / micro-needle</div></div>
-        <div class="card"><span class="pill">Cellular Allograft</span><h3>Flex</h3><p>Wharton's Jelly (cryo) formulated for orthopedic applications.</p><div class="spec"><b>1 &amp; 2 ml · 150 mg/ml</b> · intra-site, intra-muscular</div></div>
-        <div class="card"><span class="pill">Cellular Allograft</span><h3>Nano Flow</h3><p>40M umbilical-cord growth factors in a tissue-free, ultra-filtered matrix.</p><div class="spec"><b>40M growth factors · 1 &amp; 2 ml</b> · broad application</div></div>
-        <div class="card"><span class="pill exo">Exosomes</span><h3>Xsomes</h3><p>Cord blood plasma exosomes (cryo) for hair, nerve, immune &amp; inflammation support.</p><div class="spec"><b>180B</b> · all applications</div></div>
-        <div class="card"><span class="pill exo">Exosomes</span><h3>Aer 90B</h3><p>Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p><div class="spec"><b>90B</b> · all + nebulizer</div></div>
-        <div class="card"><span class="pill exo">Exosomes</span><h3>Aer 50B</h3><p>Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p><div class="spec"><b>50B</b> · all + nebulizer</div></div>
-        <div class="card"><span class="pill exo">Exosomes</span><h3>EX</h3><p>Umbilical-cord exosomes (lyophilized) for hair &amp; cosmetic use.</p><div class="spec"><b>30B powder</b> · topical, micro-needling</div></div>
-      </div>
+  <header>
+    <div class="nav">
+      <a class="brand" href="#top"><span class="mark">GFG</span> Med</a>
+      <nav class="nav-links" id="menu" aria-label="Primary">
+        <a href="#products">Products</a>
+        <a href="#why">Why GFG Med</a>
+        <a href="#serve">Who We Serve</a>
+        <a href="#about">About</a>
+        <a class="nav-cta" href="#contact">Request Pricing</a>
+      </nav>
+      <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span></button>
     </div>
-  </section>
+  </header>
 
-  <!-- WHY -->
-  <section id="why" class="why">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Why GFG Med</p>
-        <h2>A supply partner, not just a vendor</h2>
+  <main id="top">
+    <section class="hero" aria-label="Hero">
+      <div class="cell-stage" aria-hidden="true">
+        <div class="cell-glow"></div>
+        <svg class="cell-svg" viewBox="0 0 560 440" xmlns="http://www.w3.org/2000/svg">
+          <g class="c-colony" opacity="0.5">
+            <line class="hairline" x1="40" y1="40" x2="40" y2="400" />
+            <line class="hairline" x1="40" y1="400" x2="520" y2="400" />
+            <text class="label-mono" x="48" y="36">FIG.01 · DIVISION</text>
+            <text class="label-mono" x="420" y="396">t₀ → t₁</text>
+          </g>
+          <g class="cell-idle">
+            <g class="c-parent">
+              <ellipse class="membrane-soft" cx="280" cy="220" rx="78" ry="72" />
+              <ellipse class="membrane" cx="280" cy="220" rx="78" ry="72" />
+              <circle class="nucleus" cx="280" cy="220" r="22" />
+              <ellipse class="organelle" cx="248" cy="198" rx="10" ry="7" />
+              <ellipse class="organelle" cx="310" cy="242" rx="8" ry="6" />
+              <circle class="organelle" cx="302" cy="198" r="4" />
+            </g>
+            <g class="c-daughter-a">
+              <ellipse class="membrane-soft" cx="280" cy="220" rx="52" ry="48" />
+              <ellipse class="membrane" cx="280" cy="220" rx="52" ry="48" />
+              <circle class="nucleus" cx="280" cy="220" r="15" />
+              <ellipse class="organelle" cx="262" cy="208" rx="7" ry="5" />
+              <circle class="organelle" cx="294" cy="232" r="3.5" />
+            </g>
+            <g class="c-daughter-b">
+              <ellipse class="membrane-soft" cx="280" cy="220" rx="50" ry="46" />
+              <ellipse class="membrane" cx="280" cy="220" rx="50" ry="46" />
+              <circle class="nucleus" cx="280" cy="220" r="14" />
+              <ellipse class="organelle" cx="298" cy="232" rx="7" ry="5" />
+              <circle class="organelle" cx="266" cy="210" r="3.5" />
+            </g>
+            <g class="c-bud">
+              <ellipse class="membrane-soft" cx="380" cy="140" rx="28" ry="26" />
+              <ellipse class="membrane" cx="380" cy="140" rx="28" ry="26" />
+              <circle class="nucleus" cx="380" cy="140" r="8" />
+            </g>
+            <g class="c-colony">
+              <circle cx="420" cy="280" r="10" fill="none" stroke="rgba(15,118,110,0.55)" stroke-width="1" />
+              <circle cx="420" cy="280" r="3.5" fill="rgba(21,163,127,0.4)" stroke="#15a37f" stroke-width="0.7" />
+              <circle cx="455" cy="255" r="7" fill="none" stroke="rgba(15,118,110,0.4)" stroke-width="0.9" />
+              <circle cx="448" cy="310" r="5" fill="none" stroke="rgba(159,217,200,0.35)" stroke-width="0.8" />
+            </g>
+          </g>
+        </svg>
       </div>
-      <div class="grid why-grid">
-        <div class="card"><div class="ic">✅</div><h3>Quality &amp; Sourcing</h3><p>cGMP manufacturing in FDA-registered ISO-class cleanrooms, rigorous donor screening, third-party testing, and full lot traceability.</p></div>
-        <div class="card"><div class="ic">🧪</div><h3>Clinical Support</h3><p>Direct access to MD-led support — physicians and post-doctoral scientists for handling and protocol questions.</p></div>
-        <div class="card"><div class="ic">💲</div><h3>Competitive Pricing</h3><p>Premium regenerative products kept affordable, so quality never forces a compromise on cost.</p></div>
-        <div class="card"><div class="ic">📦</div><h3>Reliable Logistics</h3><p>Validated overnight shipping with proper cold-chain handling and a responsive ordering process.</p></div>
-      </div>
-    </div>
-  </section>
 
-  <!-- SERVE -->
-  <section id="serve" class="serve">
-    <div class="wrap">
-      <div class="section-head">
-        <p class="eyebrow">Who We Serve</p>
-        <h2>Built for the clinics offering regenerative options</h2>
-      </div>
-      <div class="grid serve-grid">
-        <div class="card"><h3>Med Spas &amp; Aesthetics</h3><p>Hair and cosmetic-focused products for aesthetic and wellness practices.</p><div class="tags"><span class="tag">PRP Jelly</span><span class="tag">EX</span><span class="tag">Xsomes</span></div></div>
-        <div class="card"><h3>Orthopedic &amp; Pain</h3><p>Allografts formulated for orthopedic and musculoskeletal applications.</p><div class="tags"><span class="tag">Flex</span><span class="tag">DPM</span></div></div>
-        <div class="card"><h3>Functional &amp; Wellness</h3><p>Broad-application formulations for functional medicine, IV and regenerative clinics.</p><div class="tags"><span class="tag">Nano Flow</span><span class="tag">Aer</span><span class="tag">Xsomes</span></div></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section id="about" class="about">
-    <div class="wrap">
-      <div>
-        <p class="eyebrow" style="color:#7fe3c4">About GFG Med</p>
-        <h2>Your link to premium regenerative biologics</h2>
-        <p>GFG Med works directly with Platinum Biologics, helping licensed clinics across Utah and beyond bring high-quality regenerative products into their practice. We handle sourcing, logistics, and clinical-support coordination so your team can focus on patient care.</p>
-        <p>Every product is manufactured to exacting standards — cGMP, FDA-registered ISO cleanrooms, third-party testing, and full lot traceability — and intended strictly for licensed providers under cosmetic, research, and/or homologous use.</p>
-      </div>
-      <div class="stats">
-        <div class="stat"><b>cGMP</b><span>FDA-registered manufacturing</span></div>
-        <div class="stat"><b>8+</b><span>Products across allografts &amp; exosomes</span></div>
-        <div class="stat"><b>24 hr</b><span>Validated overnight shipping</span></div>
-        <div class="stat"><b>MD-led</b><span>Clinical support access</span></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section id="contact">
-    <div class="wrap">
-      <div class="grid contact-grid">
-        <div class="contact-info">
-          <p class="eyebrow">Get Started</p>
-          <h2>Request pricing &amp; product sheets</h2>
-          <p>Tell us a bit about your clinic and we'll send current pricing, product sheets, and connect you with clinical support. For licensed healthcare providers only.</p>
-          <div class="row"><span class="ic">✉️</span> info@gfgmed.com</div>
-          <div class="row"><span class="ic">📞</span> <a href="tel:+13852509547">+1 385 250 9547</a></div>
-          <div class="row"><span class="ic">📍</span> 3469 Sioux Circle, Provo, UT 84604</div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal reveal-1">Working Directly with Platinum Biologics</p>
+        <h1 class="reveal reveal-2">Regenerative product supply your clinic can trust.</h1>
+        <p class="lead reveal reveal-3">
+          GFG Med supplies licensed clinics with premium Platinum Biologics regenerative products —
+          <strong>Wharton's Jelly scaffolds</strong> and <strong>cord-blood exosomes</strong> — backed by cGMP manufacturing,
+          third-party testing, and MD-led clinical support.
+        </p>
+        <div class="actions reveal reveal-4">
+          <a class="btn btn-primary" href="#contact">Request Pricing &amp; Product Sheets</a>
+          <a class="btn btn-ghost" href="#products">View Product Line</a>
         </div>
-        <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
-          <input type="hidden" name="form-name" value="contact" />
-          <p style="display:none"><label>Leave this empty: <input name="bot-field" /></label></p>
-          <label for="name">Name</label>
-          <input id="name" name="name" required />
-          <label for="clinic">Clinic / Practice</label>
-          <input id="clinic" name="clinic" required />
-          <label for="email">Work email</label>
-          <input id="email" name="email" type="email" required />
-          <label for="phone">Phone</label>
-          <input id="phone" name="phone" />
-          <label for="interest">I'm interested in</label>
-          <select id="interest" name="interest">
-            <option>Cellular allografts (PRP Jelly, DPM, Flex, Nano Flow)</option>
-            <option>Exosomes (Xsomes, Aer, EX)</option>
-            <option>Full product line &amp; pricing</option>
-            <option>Clinical support / questions</option>
-          </select>
-          <label for="msg">Message</label>
-          <textarea id="msg" name="message" rows="4"></textarea>
-          <button class="btn btn-primary" type="submit">Send Request</button>
-        </form>
+        <p class="disclaimer-hero reveal reveal-5">
+          For licensed healthcare providers. Products intended for cosmetic, research, and/or homologous use.
+        </p>
       </div>
-    </div>
-  </section>
-</main>
 
-<footer>
-  <div class="wrap">
+      <aside class="hero-rail reveal reveal-rail" aria-label="Product line specifications">
+        <div class="rail-panel">
+          <div class="rail-head">
+            <h2>Product Line · Specs</h2>
+            <span class="count">8 SKUs</span>
+          </div>
+          <ul class="sku-list">
+            <li>
+              <div>
+                <div class="sku-name">PRP Jelly</div>
+                <div class="sku-type">Cellular Allograft</div>
+              </div>
+              <div class="sku-spec">3 ml / 70 mg<br />intra-site, IM, topical</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">DPM</div>
+                <div class="sku-type">Cellular Allograft</div>
+              </div>
+              <div class="sku-spec">95 mg<br />intra-site, IM, topical</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">Flex</div>
+                <div class="sku-type">Cellular Allograft</div>
+              </div>
+              <div class="sku-spec">1 &amp; 2 ml · 150 mg/ml<br />intra-site, IM</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">Nano Flow</div>
+                <div class="sku-type">Cellular Allograft</div>
+              </div>
+              <div class="sku-spec">40M growth factors<br />1 &amp; 2 ml</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">Xsomes</div>
+                <div class="sku-type">Exosomes</div>
+              </div>
+              <div class="sku-spec">180B · cryo<br />all applications</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">Aer 90B</div>
+                <div class="sku-type">Exosomes</div>
+              </div>
+              <div class="sku-spec">90B · lyophilized<br />all + nebulizer</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">Aer 50B</div>
+                <div class="sku-type">Exosomes</div>
+              </div>
+              <div class="sku-spec">50B · lyophilized<br />all + nebulizer</div>
+            </li>
+            <li>
+              <div>
+                <div class="sku-name">EX</div>
+                <div class="sku-type">Exosomes</div>
+              </div>
+              <div class="sku-spec">30B powder<br />topical, micro-needling</div>
+            </li>
+          </ul>
+          <div class="rail-foot">
+            <b>cGMP</b> · third-party tested · MD-led support · overnight cold-chain
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <div class="page-band">
+      <div class="trust">
+        <div class="trust-label">Supply notes</div>
+        <div class="chips" aria-label="Quality notes">
+          <span class="chip"><b>cGMP</b> · FDA-registered ISO-class cleanrooms</span>
+          <span class="chip"><b>Third-party tested</b> · full lot traceability</span>
+          <span class="chip"><b>MD-led support</b> · physicians &amp; PhD scientists</span>
+          <span class="chip"><b>Overnight</b> · validated cold-chain</span>
+        </div>
+      </div>
+
+      <section id="products">
+        <div class="wrap">
+          <div class="products-head">
+            <div>
+              <p class="section-kicker">Product Line</p>
+              <h2>Platinum Biologics regenerative products</h2>
+              <p class="section-lead">A complete range of Wharton's Jelly–derived allografts and exosome formulations to fit your clinic's protocols.</p>
+            </div>
+            <div class="filters" role="tablist" aria-label="Filter products">
+              <button type="button" class="filter is-active" data-filter="all" aria-pressed="true">All</button>
+              <button type="button" class="filter" data-filter="allograft" aria-pressed="false">Cellular Allograft</button>
+              <button type="button" class="filter" data-filter="exosomes" aria-pressed="false">Exosomes</button>
+            </div>
+          </div>
+          <div class="spec-sheet">
+            <article class="spec-row" data-cat="allograft">
+              <div>
+                <div class="spec-name">PRP Jelly</div>
+                <div class="spec-cat">Cellular Allograft</div>
+              </div>
+              <p class="spec-copy">Wharton's Jelly (cryo) for PRP replacement, hair &amp; cosmetic applications.</p>
+              <div class="spec-meta">3 ml / 70 mg<br />intra-site, IM, topical / micro-needle</div>
+            </article>
+            <article class="spec-row" data-cat="allograft">
+              <div>
+                <div class="spec-name">DPM</div>
+                <div class="spec-cat">Cellular Allograft</div>
+              </div>
+              <p class="spec-copy">Lyophilized Wharton's Jelly with an orthopedic focus.</p>
+              <div class="spec-meta">95 mg<br />intra-site, IM, topical / micro-needle</div>
+            </article>
+            <article class="spec-row" data-cat="allograft">
+              <div>
+                <div class="spec-name">Flex</div>
+                <div class="spec-cat">Cellular Allograft</div>
+              </div>
+              <p class="spec-copy">Wharton's Jelly (cryo) formulated for orthopedic applications.</p>
+              <div class="spec-meta">1 &amp; 2 ml · 150 mg/ml<br />intra-site, intra-muscular</div>
+            </article>
+            <article class="spec-row" data-cat="allograft">
+              <div>
+                <div class="spec-name">Nano Flow</div>
+                <div class="spec-cat">Cellular Allograft</div>
+              </div>
+              <p class="spec-copy">40M umbilical-cord growth factors in a tissue-free, ultra-filtered matrix.</p>
+              <div class="spec-meta">40M growth factors · 1 &amp; 2 ml<br />broad application</div>
+            </article>
+            <article class="spec-row" data-cat="exosomes">
+              <div>
+                <div class="spec-name">Xsomes</div>
+                <div class="spec-cat">Exosomes</div>
+              </div>
+              <p class="spec-copy">Cord blood plasma exosomes (cryo) for hair, nerve, immune &amp; inflammation support.</p>
+              <div class="spec-meta">180B<br />all applications</div>
+            </article>
+            <article class="spec-row" data-cat="exosomes">
+              <div>
+                <div class="spec-name">Aer 90B</div>
+                <div class="spec-cat">Exosomes</div>
+              </div>
+              <p class="spec-copy">Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p>
+              <div class="spec-meta">90B<br />all + nebulizer</div>
+            </article>
+            <article class="spec-row" data-cat="exosomes">
+              <div>
+                <div class="spec-name">Aer 50B</div>
+                <div class="spec-cat">Exosomes</div>
+              </div>
+              <p class="spec-copy">Lyophilized Wharton's Jelly exosomes — nebulizer-ready powder.</p>
+              <div class="spec-meta">50B<br />all + nebulizer</div>
+            </article>
+            <article class="spec-row" data-cat="exosomes">
+              <div>
+                <div class="spec-name">EX</div>
+                <div class="spec-cat">Exosomes</div>
+              </div>
+              <p class="spec-copy">Umbilical-cord exosomes (lyophilized) for hair &amp; cosmetic use.</p>
+              <div class="spec-meta">30B powder<br />topical, micro-needling</div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section id="why" class="section-rule">
+        <div class="wrap why-grid">
+          <div>
+            <p class="section-kicker">Why GFG Med</p>
+            <h2>A supply partner, not just a vendor</h2>
+            <p class="section-lead">Sourcing, logistics, and clinical-support coordination so licensed clinics can keep focus on patient care.</p>
+          </div>
+          <ol class="why-list">
+            <li>
+              <span class="why-num">01</span>
+              <div>
+                <h3>Quality &amp; Sourcing</h3>
+                <p>cGMP manufacturing in FDA-registered ISO-class cleanrooms, rigorous donor screening, third-party testing, and full lot traceability.</p>
+              </div>
+            </li>
+            <li>
+              <span class="why-num">02</span>
+              <div>
+                <h3>Clinical Support</h3>
+                <p>Direct access to MD-led support — physicians and post-doctoral scientists for handling and protocol questions.</p>
+              </div>
+            </li>
+            <li>
+              <span class="why-num">03</span>
+              <div>
+                <h3>Competitive Pricing</h3>
+                <p>Premium regenerative products kept affordable, so quality never forces a compromise on cost.</p>
+              </div>
+            </li>
+            <li>
+              <span class="why-num">04</span>
+              <div>
+                <h3>Reliable Logistics</h3>
+                <p>Validated overnight shipping with proper cold-chain handling and a responsive ordering process.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="serve" class="section-rule">
+        <div class="wrap">
+          <p class="section-kicker">Who We Serve</p>
+          <h2>Built for the clinics offering regenerative options</h2>
+          <div class="serve-split">
+            <div class="serve-col">
+              <h3>Med Spas &amp; Aesthetics</h3>
+              <p>Hair and cosmetic-focused products for aesthetic and wellness practices.</p>
+              <div class="serve-tags">
+                <span class="tag">PRP Jelly</span>
+                <span class="tag">EX</span>
+                <span class="tag">Xsomes</span>
+              </div>
+            </div>
+            <div class="serve-col">
+              <h3>Orthopedic &amp; Pain</h3>
+              <p>Allografts formulated for orthopedic and musculoskeletal applications.</p>
+              <div class="serve-tags">
+                <span class="tag">Flex</span>
+                <span class="tag">DPM</span>
+              </div>
+            </div>
+            <div class="serve-col">
+              <h3>Functional &amp; Wellness</h3>
+              <p>Broad-application formulations for functional medicine, IV and regenerative clinics.</p>
+              <div class="serve-tags">
+                <span class="tag">Nano Flow</span>
+                <span class="tag">Aer</span>
+                <span class="tag">Xsomes</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="about" class="about section-rule">
+        <div class="wrap about-grid">
+          <div>
+            <p class="section-kicker">About GFG Med</p>
+            <h2>Your link to premium regenerative biologics</h2>
+            <p>GFG Med works directly with Platinum Biologics, helping licensed clinics across Utah and beyond bring high-quality regenerative products into their practice. We handle sourcing, logistics, and clinical-support coordination so your team can focus on patient care.</p>
+            <p>Every product is manufactured to exacting standards — cGMP, FDA-registered ISO cleanrooms, third-party testing, and full lot traceability — and intended strictly for licensed providers under cosmetic, research, and/or homologous use.</p>
+          </div>
+          <div class="stats">
+            <div class="stat"><b>cGMP</b><span>FDA-registered manufacturing</span></div>
+            <div class="stat"><b>8+</b><span>Products across allografts &amp; exosomes</span></div>
+            <div class="stat"><b>24 hr</b><span>Validated overnight shipping</span></div>
+            <div class="stat"><b>MD-led</b><span>Clinical support access</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact" class="section-rule">
+        <div class="wrap contact-grid">
+          <div class="contact-info">
+            <p class="section-kicker">Get Started</p>
+            <h2>Request pricing &amp; product sheets</h2>
+            <p>Tell us a bit about your clinic and we'll send current pricing, product sheets, and connect you with clinical support. For licensed healthcare providers only.</p>
+            <ul class="vcard">
+              <li><span class="lbl">Email</span> <a href="mailto:info@gfgmed.com">info@gfgmed.com</a></li>
+              <li><span class="lbl">Phone</span> <a href="tel:+13852509547">+1 385 250 9547</a></li>
+              <li><span class="lbl">Address</span> 3469 Sioux Circle, Provo, UT 84604</li>
+            </ul>
+          </div>
+          <form name="contact" method="POST" data-netlify="true" netlify-honeypot="bot-field">
+            <input type="hidden" name="form-name" value="contact" />
+            <p style="display:none"><label>Leave this empty: <input name="bot-field" /></label></p>
+            <label for="name">Name</label>
+            <input id="name" name="name" required />
+            <label for="clinic">Clinic / Practice</label>
+            <input id="clinic" name="clinic" required />
+            <label for="email">Work email</label>
+            <input id="email" name="email" type="email" required />
+            <label for="phone">Phone</label>
+            <input id="phone" name="phone" />
+            <label for="interest">I'm interested in</label>
+            <select id="interest" name="interest">
+              <option>Cellular allografts (PRP Jelly, DPM, Flex, Nano Flow)</option>
+              <option>Exosomes (Xsomes, Aer, EX)</option>
+              <option>Full product line &amp; pricing</option>
+              <option>Clinical support / questions</option>
+            </select>
+            <label for="msg">Message</label>
+            <textarea id="msg" name="message" rows="4"></textarea>
+            <button class="btn btn-primary" type="submit">Send Request</button>
+          </form>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
     <div class="foot-top">
       <div>
-        <div class="foot-brand"><span class="mark">GFG</span> GFG Med</div>
-        <p style="margin-top:10px;max-width:40ch">Working directly with Platinum Biologics to supply regenerative products for licensed clinics.</p>
+        <a class="brand" href="#top"><span class="mark">GFG</span> Med</a>
+        <p class="foot-copy">Working directly with Platinum Biologics to supply regenerative products for licensed clinics.</p>
       </div>
-      <div>
-        <div class="row" style="margin:4px 0">✉️ info@gfgmed.com</div>
-        <div class="row" style="margin:4px 0">📞 <a href="tel:+13852509547">+1 385 250 9547</a></div>
-        <div class="row" style="margin:4px 0">📍 3469 Sioux Circle, Provo, UT 84604</div>
+      <div class="foot-vcard">
+        <div><a href="mailto:info@gfgmed.com">info@gfgmed.com</a></div>
+        <div><a href="tel:+13852509547">+1 385 250 9547</a></div>
+        <div>3469 Sioux Circle, Provo, UT 84604</div>
       </div>
     </div>
-    <p class="disclaimer">Disclaimer: GFG Med supplies regenerative products to licensed healthcare providers only. All products are intended for cosmetic, research, and/or homologous use. Nothing on this site is medical advice or a claim to diagnose, treat, cure, or prevent any disease. Clinical decisions are the sole responsibility of the treating provider.</p>
+    <p class="legal">Disclaimer: GFG Med supplies regenerative products to licensed healthcare providers only. All products are intended for cosmetic, research, and/or homologous use. Nothing on this site is medical advice or a claim to diagnose, treat, cure, or prevent any disease. Clinical decisions are the sole responsibility of the treating provider.</p>
     <p class="copyright">© <span id="yr"></span> GFG Med. All rights reserved.</p>
-  </div>
-</footer>
+  </footer>
 
-<script>
-  document.getElementById('burger').addEventListener('click',function(){
-    document.getElementById('menu').classList.toggle('open');
-  });
-  document.querySelectorAll('#menu a').forEach(function(a){
-    a.addEventListener('click',function(){document.getElementById('menu').classList.remove('open')});
-  });
-  document.getElementById('yr').textContent=new Date().getFullYear();
-</script>
+  <script>
+    (function () {
+      var menu = document.getElementById("menu");
+      var burger = document.getElementById("burger");
+      burger.addEventListener("click", function () {
+        var open = menu.classList.toggle("open");
+        burger.setAttribute("aria-expanded", open ? "true" : "false");
+      });
+      menu.querySelectorAll("a").forEach(function (a) {
+        a.addEventListener("click", function () {
+          menu.classList.remove("open");
+          burger.setAttribute("aria-expanded", "false");
+        });
+      });
+      document.getElementById("yr").textContent = new Date().getFullYear();
+
+      var filters = document.querySelectorAll(".filter");
+      var rows = document.querySelectorAll(".spec-row");
+      filters.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          var key = btn.getAttribute("data-filter");
+          filters.forEach(function (b) {
+            b.classList.toggle("is-active", b === btn);
+            b.setAttribute("aria-pressed", b === btn ? "true" : "false");
+          });
+          rows.forEach(function (row) {
+            row.hidden = key !== "all" && row.getAttribute("data-cat") !== key;
+          });
+        });
+      });
+    })();
+  </script>
 </body>
 </html>
